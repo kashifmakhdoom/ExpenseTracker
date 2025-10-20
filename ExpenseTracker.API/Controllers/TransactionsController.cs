@@ -14,15 +14,17 @@ namespace ExpenseTracker.API.Controllers
         [HttpGet("All")]
         public IActionResult GetAll()
         {
-            var nameIdentifierClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            //var nameIdentifierClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (string.IsNullOrEmpty(nameIdentifierClaim))
-                return BadRequest("Could not get the user id");
+            //if (string.IsNullOrEmpty(nameIdentifierClaim))
+            //    return BadRequest("Could not get the user id");
 
-            if (!int.TryParse(nameIdentifierClaim, out int userId))
-                return BadRequest();
+            //if (!int.TryParse(nameIdentifierClaim, out int userId))
+            //    return BadRequest();
 
-            var allTransactions = transactionService.GetAll(userId);
+            //var allTransactions = transactionService.GetAll(userId);
+
+            var allTransactions = transactionService.GetAll(1);
             return Ok(allTransactions);
         }
 
@@ -47,7 +49,7 @@ namespace ExpenseTracker.API.Controllers
             //if (!int.TryParse(nameIdentifierClaim, out int userId))
             //return BadRequest();
 
-            var userId = 1001;
+            var userId = 1;
             var newTrasaction = transactionService.Add(payload, userId);
             return Ok(newTrasaction);
         }

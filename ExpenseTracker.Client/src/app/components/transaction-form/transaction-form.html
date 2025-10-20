@@ -1,0 +1,81 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-lightly py-3">
+          <h3 class="card-title mb-0 fw-semibold">Add Transaction</h3>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+            <!-- Type -->
+            <div class="mb-4">
+              <label for="type" class="form-label fw-medium">Type</label>
+              <select
+                id="type"
+                class="form-select form-select-lg"
+                id="type"
+                formControlName="type"
+                (change)="onTypeChange()"
+              >
+                <option value="INCOME">Income</option>
+                <option value="EXPENSE">Expense</option>
+              </select>
+            </div>
+            <!-- Category -->
+            <div class="mb-4">
+              <label for="category" class="form-label fw-medium">Category</label>
+              <select
+                id="category"
+                class="form-select form-select-lg"
+                id="category"
+                formControlName="category"
+              >
+                <option *ngFor="let category of availableCategories" [value]="category">
+                  {{ category }}
+                </option>
+              </select>
+            </div>
+            <!-- Amount -->
+            <div class="mb-4">
+              <label for="amount" class="form-label">Amount</label>
+              <div class="input-group input-group-lg">
+                <span class="input-group-text">$</span>
+                <input
+                  type="number"
+                  id="amount"
+                  class="form-control form-control-lg"
+                  formControlName="amount"
+                  placeholder="0.00"
+                  min="0.00"
+                />
+              </div>
+            </div>
+            <!-- CreatedAt -->
+            <div class="mb-4">
+              <label for="createdAt" class="form-label">Date</label>
+              <input
+                type="date"
+                id="createdAt"
+                class="form-control form-control-lg"
+                formControlName="createdAt"
+              />
+            </div>
+            <!-- Buttons -->
+            <div class="d-flex gap-3 justify-content-end mt-4">
+              <button type="button" class="btn btn-light btn-lg px-4" (click)="cancel()">
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn btn-light btn-lg px-4"
+                [disabled]="transactionForm.invalid"
+              >
+                Add Transaction
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
