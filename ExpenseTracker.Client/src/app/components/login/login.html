@@ -1,1 +1,78 @@
-<p>login works!</p>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card mt-5">
+        <div class="card-header bg-primary bg-opacity-75">
+          <h3 class="card-title mb-0 text-white">Login</h3>
+        </div>
+        <div class="card-body">
+          @if(errorMessage) {
+          <div class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+          }
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="text"
+                id="email"
+                class="form-control"
+                [ngClass]="{
+                  'is-invalid': hasError('email', 'required') || hasError('email', 'email')
+                }"
+                formControlName="email"
+                placeholder="Enter your email"
+              />
+              @if(hasError('email', 'required')){
+              <div class="invalid-feedback">Email is required!</div>
+              } @if(hasError('email', 'email')){
+              <div class="invalid-feedback">Invalid email!</div>
+              }
+              <!-- <div class="invalid-feedback" *ngIf="hasError('email', 'required')">
+                  Email is required!
+              </div> -->
+              <!-- <div class="invalid-feedback" *ngIf="hasError('email', 'email')">Invalid email!</div> -->
+            </div>
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                class="form-control"
+                [ngClass]="{
+                  'is-invalid':
+                    hasError('password', 'required') || hasError('password', 'minlength')
+                }"
+                formControlName="password"
+                placeholder="Enter your password"
+              />
+              @if(hasError('password', 'required')){
+              <div class="invalid-feedback">Password is required!</div>
+              } @if(hasError('password', 'minlength')){
+              <div class="invalid-feedback">Password must not be less than 6 chars!</div>
+              }
+              <!-- <div class="invalid-feedback" *ngIf="hasError('password', 'required')">
+                Password is required!
+              </div> -->
+              <!-- <div class="invalid-feedback" *ngIf="hasError('password', 'minlength')">
+                Password must not be less than 6 chars!
+              </div> -->
+            </div>
+            <!-- Actions -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">
+                Login
+              </button>
+            </div>
+            <div class="text-center mt-3">
+              Don't have an account? <a [routerLink]="'/auth/signup'">Sign Up</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

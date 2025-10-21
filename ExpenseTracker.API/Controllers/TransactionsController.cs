@@ -1,5 +1,7 @@
 ﻿using ExpenseTracker.API.DTOs;
 using ExpenseTracker.API.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -8,27 +10,28 @@ namespace ExpenseTracker.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    //[EnableCors("AllowAll")]
+    [Authorize]
     public class TransactionsController(ITransactionsService transactionService) : ControllerBase
     {
 
         [HttpGet("All")]
         public IActionResult GetAll()
         {
-            //var nameIdentifierClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var nameIdentifierClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            //if (string.IsNullOrEmpty(nameIdentifierClaim))
-            //    return BadRequest("Could not get the user id");
+            if (string.IsNullOrEmpty(nameIdentifierClaim))
+                return BadRequest("Could not get the user id");
 
-            //if (!int.TryParse(nameIdentifierClaim, out int userId))
-            //    return BadRequest();
+            if (!int.TryParse(nameIdentifierClaim, out int userId))
+                return BadRequest();
 
-            //var allTransactions = transactionService.GetAll(userId);
+            var allTransactions = transactionService.GetAll(userId);
 
-            var allTransactions = transactionService.GetAll(1);
             return Ok(allTransactions);
         }
 
-        [HttpGet("Details/{id}")]
+        [HttpGet("Single/{id}")]
         public IActionResult Get(int id)
         {
             var transactionDb = transactionService.GetById(id);
@@ -39,23 +42,22 @@ namespace ExpenseTracker.API.Controllers
         }
 
         [HttpPost("Create")]
-        public IActionResult CreateTransaction([FromBody] PostTransactionDto payload)
+        public IActionResult CreateTransaction([FromBody] CreateTransactionDto payload)
         {
-            //var nameIdentifierClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var nameIdentifierClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            //if (string.IsNullOrEmpty(nameIdentifierClaim))
-            //return BadRequest("Could not get the user id");
+            if (string.IsNullOrEmpty(nameIdentifierClaim))
+                return BadRequest("Could not get the user id");
 
-            //if (!int.TryParse(nameIdentifierClaim, out int userId))
-            //return BadRequest();
+            if (!int.TryParse(nameIdentifierClaim, out int userId))
+                return BadRequest();
 
-            var userId = 1;
             var newTrasaction = transactionService.Add(payload, userId);
             return Ok(newTrasaction);
         }
 
         [HttpPut("Update/{id}")]
-        public IActionResult UpdateTransaction(int id, [FromBody] PutTransactionDto payload)
+        public IActionResult UpdateTransaction(int id, [FromBody] UpdateTransactionDto payload)
         {
             var updatedTransaction = transactionService.Update(id, payload);
             if (updatedTransaction == null)

@@ -7,8 +7,8 @@ namespace ExpenseTracker.API.Services
     {
         List<Transaction> GetAll(int userId);
         Transaction? GetById(int id);
-        Transaction Add(PostTransactionDto transaction, int userId);
-        Transaction? Update(int id, PutTransactionDto transaction);
+        Transaction Add(CreateTransactionDto transaction, int userId);
+        Transaction? Update(int id, UpdateTransactionDto transaction);
         void Delete(int id);
     }
 }

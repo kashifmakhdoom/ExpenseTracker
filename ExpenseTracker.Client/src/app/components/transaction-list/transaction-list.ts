@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Transaction } from '../../models/transaction';
 import { CommonModule } from '@angular/common';
 import { TransactionService } from '../../services/transaction.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-transaction-list',
@@ -11,15 +12,27 @@ import { TransactionService } from '../../services/transaction.service';
 })
 export class TransactionList implements OnInit {
   transactions: Transaction[] = [];
+  showLoader: boolean = false;
 
-  constructor(private transactionService: TransactionService) {}
+  constructor(private transactionService: TransactionService, private router: Router) {}
 
   ngOnInit(): void {
     this.loadAllTransactions();
   }
 
   loadAllTransactions(): void {
-    this.transactionService.getAll().subscribe((data) => (this.transactions = data));
+    this.showLoader = true;
+    this.transactionService.getAll().subscribe({
+      next: (data) => {
+        this.transactions = data;
+      },
+      error: (err) => {
+        console.error('error loading transactions:', err);
+      },
+      complete: () => {
+        this.showLoader = false;
+      },
+    });
   }
 
   getTotalIncome(): number {
@@ -36,5 +49,26 @@ export class TransactionList implements OnInit {
 
   getNetBalance(): number {
     return this.getTotalIncome() - this.getTotalExpense();
+  }
+
+  editTransaction(transaction: Transaction): void {
+    if (transaction && transaction.id) {
+      this.router.navigate(['/transactions/edit/', transaction.id]);
+    }
+  }
+
+  deleteTransaction(transaction: Transaction): void {
+    if (transaction && transaction.id) {
+      if (confirm(`Are you sure you want to delete this transaction?`)) {
+        this.transactionService.delete(transaction.id).subscribe({
+          next: () => {
+            this.loadAllTransactions();
+          },
+          error: (err) => {
+            console.error('error deleting transaction:', err);
+          },
+        });
+      }
+    }
   }
 }

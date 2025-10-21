@@ -1,11 +1,61 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-signup',
-  imports: [],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './signup.html',
-  styleUrl: './signup.css'
+  styleUrl: './signup.css',
 })
 export class Signup {
+  signupForm: FormGroup;
+  errorMessage: string | null = null;
 
+  constructor(
+    private formBuilder: FormBuilder,
+    private router: Router,
+    private authService: AuthService
+  ) {
+    this.signupForm = this.formBuilder.group(
+      {
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, Validators.minLength(6)]],
+        confirmPassword: ['', [Validators.required, Validators.minLength(6)]],
+      },
+      {
+        validators: this.passwordMatchValidator,
+      }
+    );
+  }
+
+  hasError(controlName: string, errorName: string): boolean {
+    const control = this.signupForm.get(controlName);
+    return ((control?.touched || control?.dirty) && control.hasError(errorName)) || false;
+  }
+
+  onSubmit() {
+    this.errorMessage = null;
+
+    if (this.signupForm.valid) {
+      const formData = this.signupForm.value;
+      this.authService.register(formData).subscribe({
+        next: () => {
+          this.router.navigate(['/transactions']);
+        },
+        error: (error) => {
+          console.error('Registration failed:', error);
+          this.errorMessage = error.error?.message || 'Registration failed! Please try again.';
+        },
+      });
+    }
+  }
+
+  passwordMatchValidator(form: FormGroup) {
+    const password = form.get('password')?.value;
+    const confirmPassword = form.get('confirmPassword')?.value;
+    return password === confirmPassword ? null : { passwordMismatch: true };
+  }
 }

@@ -14,7 +14,9 @@ namespace ExpenseTracker.API.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [EnableCors("AllowAll")]
-    public class AuthController(AppDbContext context, PasswordHasher<User> passwordHasher) : ControllerBase
+    public class AuthController(AppDbContext context, 
+        PasswordHasher<User> passwordHasher,
+        IConfiguration configuration) : ControllerBase
     {
         [HttpPost("Login")]
         public IActionResult Login([FromBody] LoginUserDto payload)
@@ -65,13 +67,13 @@ namespace ExpenseTracker.API.Controllers
                 new Claim(ClaimTypes.Email, user.Email),
             };
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("your-very-secure-secret-key-32-chars-long"));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!));
 
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
-                issuer: "dotnethow.net",
-                audience: "dotnethow.net",
+                issuer: configuration["Jwt:Issuer"],
+                audience: configuration["Jwt:Audience"],
                 claims: claims,
                 expires: DateTime.UtcNow.AddHours(1),
                 signingCredentials: creds

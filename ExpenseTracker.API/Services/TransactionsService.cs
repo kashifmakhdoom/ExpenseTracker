@@ -7,33 +7,6 @@ namespace ExpenseTracker.API.Services
 
     public class TransactionsService(AppDbContext context) : ITransactionsService
     {
-        public Transaction Add(PostTransactionDto transaction, int userId)
-        {
-            var newTransaction = new Transaction()
-            {
-                Amount = transaction.Amount,
-                Type = transaction.Type,
-                Category = transaction.Category,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
-                UserId = userId
-            };
-
-            context.Transactions.Add(newTransaction);
-            context.SaveChanges();
-
-            return newTransaction;
-        }
-
-        public void Delete(int id)
-        {
-            var transactionDb = context.Transactions.FirstOrDefault(n => n.Id == id);
-            if (transactionDb != null)
-            {
-                context.Transactions.Remove(transactionDb);
-                context.SaveChanges();
-            }
-        }
 
         public List<Transaction> GetAll(int userId)
         {
@@ -48,7 +21,25 @@ namespace ExpenseTracker.API.Services
 
         }
 
-        public Transaction? Update(int id, PutTransactionDto transaction)
+        public Transaction Add(CreateTransactionDto transaction, int userId)
+        {
+            var newTransaction = new Transaction()
+            {
+                Amount = transaction.Amount,
+                Type = transaction.Type,
+                Category = transaction.Category,
+                CreatedAt = transaction.CreatedAt,
+                UpdatedAt = DateTime.UtcNow,
+                UserId = userId
+            };
+
+            context.Transactions.Add(newTransaction);
+            context.SaveChanges();
+
+            return newTransaction;
+        }
+
+        public Transaction? Update(int id, UpdateTransactionDto transaction)
         {
             var transactionDb = context.Transactions.FirstOrDefault(n => n.Id == id);
             if (transactionDb != null)
@@ -56,7 +47,7 @@ namespace ExpenseTracker.API.Services
                 transactionDb.Type = transaction.Type;
                 transactionDb.Amount = transaction.Amount;
                 transactionDb.Category = transaction.Category;
-                transactionDb.UpdatedAt = DateTime.UtcNow;
+                transactionDb.UpdatedAt = transaction.UpdatedAt;
 
                 context.Transactions.Update(transactionDb);
                 context.SaveChanges();
@@ -64,5 +55,16 @@ namespace ExpenseTracker.API.Services
 
             return transactionDb;
         }
+
+        public void Delete(int id)
+        {
+            var transactionDb = context.Transactions.FirstOrDefault(n => n.Id == id);
+            if (transactionDb != null)
+            {
+                context.Transactions.Remove(transactionDb);
+                context.SaveChanges();
+            }
+        }
+       
     }
 }
