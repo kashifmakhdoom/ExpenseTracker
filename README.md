@@ -1,8 +1,6 @@
 <h1 align="center">
   <br>
-  <a href="https://github.com/kashifmakhdoom/ExpenseTracker"></a>
-  <br>
-  ExpenseTracker v1.0: Angular v20 | .NET v9.0
+    ExpenseTracker v1.0: Angular v20 | .NET v9.0
   <br>
 </h1>
 
