@@ -3,6 +3,7 @@ import { Transaction } from '../../models/transaction';
 import { CommonModule } from '@angular/common';
 import { TransactionService } from '../../services/transaction.service';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-transaction-list',
@@ -14,7 +15,11 @@ export class TransactionList implements OnInit {
   transactions: Transaction[] = [];
   showLoader: boolean = false;
 
-  constructor(private transactionService: TransactionService, private router: Router) {}
+  constructor(
+    private transactionService: TransactionService,
+    private router: Router,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
     this.loadAllTransactions();
@@ -28,6 +33,7 @@ export class TransactionList implements OnInit {
       },
       error: (err) => {
         console.error('error loading transactions:', err);
+        this.toastr.error('error loading transactions:', err);
       },
       complete: () => {
         this.showLoader = false;
@@ -66,6 +72,7 @@ export class TransactionList implements OnInit {
           },
           error: (err) => {
             console.error('error deleting transaction:', err);
+            this.toastr.error('error deleting transactions:', err);
           },
         });
       }

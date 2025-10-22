@@ -30,9 +30,11 @@
                 id="category"
                 formControlName="category"
               >
-                <option *ngFor="let category of availableCategories" [value]="category">
+                @for (category of availableCategories; track category) {
+                <option [value]="category">
                   {{ category }}
                 </option>
+                }
               </select>
             </div>
             <!-- Amount -->

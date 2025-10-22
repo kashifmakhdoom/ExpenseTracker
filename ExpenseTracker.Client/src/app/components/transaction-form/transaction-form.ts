@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { TransactionService } from '../../services/transaction.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-transaction-form',
@@ -13,6 +14,7 @@ import { TransactionService } from '../../services/transaction.service';
 })
 export class TransactionForm implements OnInit {
   transactionForm: FormGroup;
+
   incomeCategories = ['Salary', 'Business', 'Investment', 'Freelance', 'Gift', 'Other'];
   expenseCategories = ['Food', 'Rent', 'Utilities', 'Entertainment', 'Travel', 'Other'];
   availableCategories: string[] = [];
@@ -24,7 +26,8 @@ export class TransactionForm implements OnInit {
     private router: Router,
     private activatedRoute: ActivatedRoute,
     private formBuilder: FormBuilder,
-    private transactionService: TransactionService
+    private transactionService: TransactionService,
+    private toastr: ToastrService
   ) {
     this.transactionForm = this.formBuilder.group({
       type: ['EXPENSE', Validators.required],
@@ -56,7 +59,7 @@ export class TransactionForm implements OnInit {
     if (this.transactionForm.valid) {
       const transaction = this.transactionForm.value;
 
-      console.log('Submitting transaction:', transaction);
+      //console.log('Submitting transaction:', transaction);
 
       // edit mode
       if (this.editMode && this.transactionId) {
@@ -66,6 +69,7 @@ export class TransactionForm implements OnInit {
           },
           error: (err) => {
             console.error('error updating transaction:', err);
+            this.toastr.error('error updating transaction:', err);
           },
         });
       }
@@ -77,6 +81,7 @@ export class TransactionForm implements OnInit {
           },
           error: (err) => {
             console.error('error creating transaction:', err);
+            this.toastr.error('error creating transaction:', err);
           },
         });
       }
