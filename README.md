@@ -2,7 +2,7 @@
   <br>
   <a href="https://github.com/kashifmakhdoom/ExpenseTracker"></a>
   <br>
-  ExpenseTracker v1.0 - Frontend: Angular v20 | Backend: .NET v8.0
+  ExpenseTracker v1.0: Angular v20 | .NET v9.0
   <br>
 </h1>
 
@@ -15,7 +15,7 @@
   <a href="#license">License</a>
 </p>
 
-![screenshot](https://raw.githubusercontent.com/amitmerchant1990/electron-markdownify/master/app/img/markdownify.gif)
+![screenshot](https://github.com/kashifmakhdoom/ExpenseTracker/blob/master/Expense-Tracker.gif)
 
 ## Key Features
 
@@ -52,15 +52,14 @@ $ ng serve
 
 This software uses the following opensource tech stack:
 
-- [Angular v20](http://electron.atom.io/)
-- [Bootstrap v5.0](http://showdownjs.github.io/showdown/)
-- [Toastr](http://codemirror.net/)
+- [Angular v20](https://angular.dev/)
+- [Bootstrap v5.0](https://getbootstrap.com/docs/5.0/getting-started/introduction/)
+- [Toastr](https://www.npmjs.com/package/ngx-toastr)
 - [Material UI (Upcoming)]()
-- [.NET v8.0](https://nodejs.org/)
-- [.NET IAM](https://)
-- [Swagger UI]()
-- [SQLite](https://github.com/chjj/marked)
-
+- [.NET v9.0](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
+- [.NET IAM](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-9.0)
+- [Swagger](https://swagger.io/)
+- [SQLite](https://sqlite.org/docs.html)
 
 ## Support
 
@@ -72,5 +71,5 @@ MIT
 
 ---
 
-> [kashifmakhdoom.com](https://www.kashifmakhdoom.com) &nbsp;&middot;&nbsp;
-> GitHub [@kashifmakhdoom](https://github.com/kashifmakhdoom)
+> Website: [www.kashifmakhdoom.com](https://www.kashifmakhdoom.com) &nbsp;&middot;&nbsp;
+> GitHub: [@kashifmakhdoom](https://github.com/kashifmakhdoom)
